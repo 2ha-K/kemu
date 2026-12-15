@@ -169,6 +169,20 @@
     background-color: #1d4ed8;
 }
 
+.add-course-image {
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.add-course-image:hover {
+    border-color: #2563eb;
+    background-color: #eff6ff;
+}
+
+.add-course-image input {
+    display: none;
+}
+
 @media (max-width: 600px) {
     .add-course-top {
         grid-template-columns: 1fr;
@@ -178,3 +192,4 @@
         padding: 20px;
     }
 }
+

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "./CourseDetail.css";
+import "../styles/CourseDetail.css";
 
 interface CourseDetailProps {
     onClose: () => void;

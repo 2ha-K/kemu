@@ -1,5 +1,5 @@
 import { useState } from "react";
-import "./AddCourse.css";
+import "../styles/AddCourse.css";
 
 interface AddCourseProps {
     onClose: () => void;
@@ -34,17 +34,17 @@ function AddCourse({ onClose }: AddCourseProps) {
                     {/* 左側：課程圖片 */}
                     <div className="add-course-left">
 
-                        <div className="add-course-image">
-                            {image ? (
-                                <img src={image} alt="Course" />
-                            ) : (
-                                <span>Course Image</span>
-                            )}
-                        </div>
+                    <label className="add-course-image">
+                        {image ? (
+                            <img src={image} alt="Course" />
+                        ) : (
+                            <span>點擊選擇圖片</span>
+                        )}
 
                         <input
                             type="file"
                             accept="image/*"
+                            hidden
                             onChange={(e) => {
                                 const file = e.target.files?.[0];
 
@@ -59,7 +59,9 @@ function AddCourse({ onClose }: AddCourseProps) {
                                 }
                             }}
                         />
-                    </div>
+                    </label>
+
+                </div>
 
                     {/* 右側：課堂資訊 */}
                     <div className="add-course-right">

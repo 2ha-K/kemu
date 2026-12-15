@@ -1,11 +1,14 @@
 import { useState } from "react";
 import "../styles/Calendar.css";
 
-function Calendar() {
+interface CalendarProps {
+    onCourseClick?: () => void;
+}
+
+function Calendar({ onCourseClick }: CalendarProps) {
     const today = new Date();
 
     const [currentDate, setCurrentDate] = useState(new Date());
-    const [selectedDate, setSelectedDate] = useState<Date | null>(null);
 
     const year = currentDate.getFullYear();
     const month = currentDate.getMonth();
@@ -51,17 +54,11 @@ function Calendar() {
                     const isToday =
                         date.toDateString() === today.toDateString();
 
-                    const isSelected =
-                        date.toDateString() === selectedDate?.toDateString();
-
                     return (
                         <button
                             key={day}
-                            className={`calendar-day
-                                ${isToday ? "today" : ""}
-                                ${isSelected ? "selected" : ""}
-                            `}
-                            onClick={() => setSelectedDate(date)}
+                            className={`calendar-day ${isToday ? "today" : ""}`}
+                            onClick={onCourseClick}
                         >
                             {day}
                         </button>
