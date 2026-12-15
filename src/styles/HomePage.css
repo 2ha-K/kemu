@@ -1,0 +1,48 @@
+.home-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f3f4f6;
+}
+
+.home-container h1 {
+    font-size: 48px;
+    color: #1f2937;
+    margin-bottom: 30px;
+}
+
+.home-container section {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 200px;
+}
+
+.home-container button {
+    padding: 12px;
+    font-size: 16px;
+    border: 1px solid #2563eb;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.login-button {
+    background-color: #2563eb;
+    color: white;
+}
+
+.login-button:hover {
+    background-color: #1d4ed8;
+}
+
+.register-button {
+    background-color: white;
+    color: #2563eb;
+}
+
+.register-button:hover {
+    background-color: #dbeafe;
+}
