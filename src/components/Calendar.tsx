@@ -43,7 +43,6 @@ function Calendar({
 
     return (
         <div className="calendar">
-
             <div className="calendar-header">
                 <button
                     type="button"
@@ -63,7 +62,6 @@ function Calendar({
             </div>
 
             <div className="calendar-grid">
-
                 {weekdays.map((day) => (
                     <div
                         className="calendar-weekday"
@@ -78,7 +76,6 @@ function Calendar({
                 ))}
 
                 {Array.from({ length: totalDays }, (_, i) => {
-
                     const day = i + 1;
                     const date = new Date(year, month, day);
                     const dateString = formatDate(date);
@@ -86,9 +83,11 @@ function Calendar({
                     const isToday =
                         date.toDateString() === today.toDateString();
 
-                    const dailyCourses = courses.filter(
-                        (course) => course.date === dateString
-                    );
+                    const dailyCourses = courses
+                        .filter((course) => course.date === dateString)
+                        .sort((a, b) =>
+                            a.startTime.localeCompare(b.startTime)
+                        );
 
                     return (
                         <button
@@ -96,10 +95,6 @@ function Calendar({
                             key={day}
                             className={`calendar-day ${
                                 isToday ? "today" : ""
-                            } ${
-                                selectedDate === dateString
-                                    ? "selected"
-                                    : ""
                             }`}
                             onClick={() => {
                                 setSelectedDate(dateString);
@@ -109,10 +104,21 @@ function Calendar({
                                 }
                             }}
                         >
-                            {day}
+                            <span className="calendar-day-number">
+                                {day}
+                            </span>
 
                             {dailyCourses.length > 0 && (
-                                <span className="calendar-course-dot" />
+                                <div className="calendar-course-dots">
+                                    {dailyCourses.map((course, index) => (
+                                        <span
+                                            key={course.id}
+                                            className={`calendar-course-dot color-${
+                                                (index % 7) + 1
+                                            }`}
+                                        />
+                                    ))}
+                                </div>
                             )}
                         </button>
                     );
@@ -121,7 +127,6 @@ function Calendar({
 
             {selectedCourses.length > 1 && (
                 <div className="calendar-selected">
-
                     {selectedCourses.map((course) => (
                         <button
                             type="button"
@@ -133,10 +138,8 @@ function Calendar({
                             <span>{course.title}</span>
                         </button>
                     ))}
-
                 </div>
             )}
-
         </div>
     );
 }

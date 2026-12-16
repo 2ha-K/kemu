@@ -8,6 +8,8 @@
     color: #1f2937;
 }
 
+/* 日曆標題 */
+
 .calendar-header {
     display: flex;
     justify-content: space-between;
@@ -29,6 +31,8 @@
     cursor: pointer;
 }
 
+/* 日曆排列 */
+
 .calendar-grid {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
@@ -41,6 +45,8 @@
     font-weight: bold;
     color: #6b7280;
 }
+
+/* 日期格子 */
 
 .calendar-day {
     position: relative;
@@ -70,18 +76,93 @@
     font-weight: bold;
 }
 
-.calendar-course-dot {
+.calendar-day:focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
+}
+
+/* 日期數字 */
+
+.calendar-day-number {
+    position: relative;
+    z-index: 1;
+}
+
+/* 彩色圓點容器 */
+
+.calendar-course-dots {
     position: absolute;
-    bottom: 12%;
+    top: 65%;
     left: 50%;
 
-    width: 5px;
-    height: 5px;
-
     transform: translateX(-50%);
-    border-radius: 50%;
-    background-color: currentColor;
+
+    width: 54px;
+    max-width: calc(100% - 8px);
+
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+
+    gap: 2px;
+
+    pointer-events: none;
 }
+
+/* 單一圓點 */
+
+.calendar-course-dot {
+    width: 6px;
+    height: 6px;
+
+    flex: 0 0 6px;
+    border-radius: 50%;
+}
+
+/* 紅色 */
+
+.calendar-course-dot.color-1 {
+    background-color: #ef4444;
+}
+
+/* 橙色 */
+
+.calendar-course-dot.color-2 {
+    background-color: #f97316;
+}
+
+/* 黃色 */
+
+.calendar-course-dot.color-3 {
+    background-color: #eab308;
+}
+
+/* 綠色 */
+
+.calendar-course-dot.color-4 {
+    background-color: #22c55e;
+}
+
+/* 藍色 */
+
+.calendar-course-dot.color-5 {
+    background-color: #3b82f6;
+}
+
+/* 靛色 */
+
+.calendar-course-dot.color-6 {
+    background-color: #6366f1;
+}
+
+/* 紫色 */
+
+.calendar-course-dot.color-7 {
+    background-color: #a855f7;
+}
+
+/* 當日課程清單 */
 
 .calendar-selected {
     display: flex;
@@ -92,6 +173,8 @@
     color: #6b7280;
     font-size: 14px;
 }
+
+/* 課程選項 */
 
 .calendar-course-option {
     display: flex;
@@ -115,9 +198,4 @@
 
 .calendar-course-option:hover {
     background-color: #f3f4f6;
-}
-
-.calendar-day:focus:not(:focus-visible) {
-    outline: none;
-    box-shadow: none;
 }
