@@ -31,7 +31,7 @@
 
 .calendar-grid {
     display: grid;
-    grid-template-columns: repeat(7, 1fr);
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 6px;
 }
 
@@ -43,13 +43,20 @@
 }
 
 .calendar-day {
+    position: relative;
     aspect-ratio: 1;
     min-width: 0;
+
     border: none;
     border-radius: 8px;
     background-color: #f3f4f6;
     color: #1f2937;
     font-size: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
     cursor: pointer;
 }
 
@@ -63,13 +70,54 @@
     font-weight: bold;
 }
 
-.calendar-day.selected {
-    background-color: #2563eb;
-    color: white;
+.calendar-course-dot {
+    position: absolute;
+    bottom: 12%;
+    left: 50%;
+
+    width: 5px;
+    height: 5px;
+
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background-color: currentColor;
 }
 
 .calendar-selected {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
     margin-top: 20px;
     color: #6b7280;
     font-size: 14px;
+}
+
+.calendar-course-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    width: 100%;
+    padding: 10px 12px;
+
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+
+    background-color: #ffffff;
+    color: #1f2937;
+
+    font-family: inherit;
+    font-size: 14px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.calendar-course-option:hover {
+    background-color: #f3f4f6;
+}
+
+.calendar-day:focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
 }

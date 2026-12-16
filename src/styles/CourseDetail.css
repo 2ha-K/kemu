@@ -1,110 +1,383 @@
+/* 視窗背景 */
+
 .course-detail-overlay {
     position: fixed;
     inset: 0;
-    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 1000;
 
     display: flex;
     justify-content: center;
     align-items: center;
 
     padding: 20px;
-    z-index: 1000;
+    background-color: rgba(0, 0, 0, 0.35);
 }
 
+/* 主視窗 */
+
 .course-detail {
-    position: relative;
-
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 30px;
-
     width: 800px;
     max-width: 100%;
     max-height: 90vh;
-    overflow-y: auto;
 
-    padding: 40px 30px;
-    background-color: white;
-    color: #1f2937;
-    border-radius: 12px;
-    box-shadow: 0 8px 30px #00000020;
+    overflow-y: auto;
+    box-sizing: border-box;
+
+    padding: 32px;
+
+    background-color: #ffffff;
+    color: #292929;
+
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
 }
 
-.course-close {
-    position: absolute;
-    top: 10px;
-    right: 15px;
+/* Header */
 
-    background: none;
+.course-detail-header {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+
+    margin-bottom: 26px;
+}
+
+.course-detail-header h2 {
+    flex: 1;
+    min-width: 0;
+
+    margin: 0;
+    padding: 4px 0 10px;
+
+    border-bottom: 1px solid #d5d5d5;
+
+    font-size: 26px;
+    font-weight: 600;
+
+    overflow-wrap: anywhere;
+}
+
+/* 關閉按鈕 */
+
+.course-close {
+    flex-shrink: 0;
+
+    width: 30px;
+    height: 30px;
+    padding: 0;
+
+    background: transparent;
     border: none;
+
     font-size: 28px;
-    color: #6b7280;
+    line-height: 1;
+    color: #777777;
+
     cursor: pointer;
 }
 
-.course-left {
+.course-close:hover {
+    color: #222222;
+}
+
+/* 左右欄位 */
+
+.course-detail-body {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    align-items: stretch;
+    gap: 28px;
+}
+
+.course-left,
+.course-right {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+
     min-width: 0;
 }
 
+.course-left {
+    gap: 16px;
+}
+
+/* 課堂圖片 */
+
 .course-image {
+    box-sizing: border-box;
+
+    width: 100%;
+    aspect-ratio: 5 / 4;
+
     display: flex;
     justify-content: center;
     align-items: center;
 
-    width: 100%;
-    height: 220px;
+    background-color: #f7f7f7;
+    border: 1px solid #d5d5d5;
+    border-radius: 4px;
 
-    background-color: #dbeafe;
-    color: #2563eb;
-    border-radius: 8px;
+    color: #999999;
+    font-size: 14px;
+
+    overflow: hidden;
 }
+
+.course-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+/* 課堂簡介與課後作業共用容器 */
+
+.course-content-panel {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    box-sizing: border-box;
+
+    border: 1px solid #d5d5d5;
+    border-radius: 6px;
+
+    background-color: #ffffff;
+
+    overflow: hidden;
+}
+
+/* 上方切換器 */
 
 .course-tabs {
-    display: flex;
-    gap: 10px;
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    padding: 4px;
+    min-height: 42px;
+
+    box-sizing: border-box;
+
+    background-color: #efefef;
+    border-bottom: 1px solid #e5e5e5;
+
+    isolation: isolate;
 }
 
+/* 白色滑動背景 */
+
+.course-tab-slider {
+    position: absolute;
+    z-index: 0;
+
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+
+    width: calc((100% - 8px) / 2);
+
+    background-color: #ffffff;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+
+    transition: transform 0.2s ease;
+    pointer-events: none;
+}
+
+.course-tab-slider.slide-right {
+    transform: translateX(100%);
+}
+
+/* 切換按鈕 */
+
 .course-tabs button {
-    flex: 1;
-    padding: 10px;
-    background-color: #f3f4f6;
-    color: #374151;
+    position: relative;
+    z-index: 1;
+
+    padding: 8px 4px;
+
+    background: transparent;
     border: none;
-    border-radius: 6px;
+    border-radius: 4px;
+
+    color: #888888;
+
+    font-size: 14px;
+    font-family: inherit;
+    font-weight: 400;
+
     cursor: pointer;
+
+    transition: color 0.2s;
 }
 
 .course-tabs button.active {
-    background-color: #2563eb;
-    color: white;
+    color: #292929;
+    font-weight: 500;
 }
+
+.course-tabs button:hover {
+    color: #292929;
+}
+
+.course-tabs button:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.course-tabs button:focus-visible {
+    outline: 2px solid #94a3b8;
+    outline-offset: -2px;
+}
+
+/* 內容區域 */
 
 .course-tab-content {
-    padding: 15px 0;
-    line-height: 1.8;
+    box-sizing: border-box;
+
+    width: 100%;
+    height: 200px;
+
+    padding: 16px;
+
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+
+    background-color: #ffffff;
+    color: #444444;
+
+    font-size: 14px;
+    line-height: 1.7;
 }
 
-.course-right h2 {
-    margin-top: 0;
-    margin-bottom: 20px;
+.course-tab-content p {
+    margin: 0 0 8px;
 }
 
-.course-right p {
-    margin: 12px 0;
-    line-height: 1.6;
+.course-tab-content p:last-child {
+    margin-bottom: 0;
 }
 
-.course-right hr {
-    border: none;
-    border-top: 1px solid #e5e7eb;
-    margin: 20px 0;
+/* 無課後作業 */
+
+.course-empty-homework {
+    color: #999999;
 }
+
+/* 右側課堂資訊 */
+
+.course-info-heading {
+    margin: 0 0 10px;
+
+    font-size: 15px;
+    font-weight: 500;
+
+    color: #777777;
+}
+
+.course-info-list {
+    display: flex;
+    flex-direction: column;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.course-info-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    padding: 18px 0;
+
+    border-bottom: 1px solid #eeeeee;
+}
+
+.course-info-item:first-child {
+    padding-top: 8px;
+}
+
+.course-info-item:last-child {
+    border-bottom: none;
+}
+
+/* 清單圖示 */
+
+.course-info-icon {
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 24px;
+
+    color: #777777;
+    font-size: 20px;
+}
+
+/* 清單文字 */
+
+.course-info-text {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    min-width: 0;
+}
+
+.course-info-label {
+    color: #888888;
+
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.course-info-value {
+    color: #292929;
+
+    font-size: 16px;
+    font-weight: 500;
+
+    overflow-wrap: anywhere;
+}
+
+/* 手機版 */
 
 @media (max-width: 600px) {
+
     .course-detail {
+        padding: 20px;
+    }
+
+    .course-detail-header h2 {
+        font-size: 22px;
+    }
+
+    .course-detail-body {
         grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .course-image {
+        aspect-ratio: 16 / 10;
+    }
+
+    .course-info-item {
+        padding: 14px 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .course-tab-slider {
+        transition: none;
     }
 }

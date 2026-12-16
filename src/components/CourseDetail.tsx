@@ -1,81 +1,210 @@
+
 import { useState } from "react";
+import {
+    CalendarOutlined,
+    ClockCircleOutlined,
+    UserOutlined,
+    TeamOutlined,
+    WalletOutlined
+} from "@ant-design/icons";
+
+import type { Course } from "../types/Course";
 import "../styles/CourseDetail.css";
 
 interface CourseDetailProps {
+    currentCourse: Course;
     onClose: () => void;
 }
 
-function CourseDetail({ onClose }: CourseDetailProps) {
-    const [activeTab, setActiveTab] = useState("content");
+function CourseDetail({ currentCourse, onClose }: CourseDetailProps) {
+
+    const [activeTab, setActiveTab] = useState<
+        "content" | "homework"
+    >("content");
+
+    // 根據傳入的課程資料建立顯示清單
+    const courseInfo = [
+        {
+            icon: <UserOutlined />,
+            label: "授課教師",
+            value: currentCourse.teacher
+        },
+        {
+            icon: <CalendarOutlined />,
+            label: "日期",
+            value: currentCourse.date
+        },
+        {
+            icon: <ClockCircleOutlined />,
+            label: "時間",
+            value: `${currentCourse.startTime} – ${currentCourse.endTime}`
+        },
+        {
+            icon: <TeamOutlined />,
+            label: "開放人數",
+            value: `${currentCourse.capacity} 人`
+        },
+        {
+            icon: <WalletOutlined />,
+            label: "費用",
+            value: `NT$${currentCourse.price.toLocaleString()}`
+        }
+    ];
 
     return (
         <div className="course-detail-overlay">
+
             <div className="course-detail">
 
-                <button
-                    className="course-close"
-                    onClick={onClose}
-                    aria-label="關閉"
-                >
-                    ×
-                </button>
+                {/* 課堂名稱 */}
+                <div className="course-detail-header">
 
-                <div className="course-left">
-                    <div className="course-image">
-                        Course Image
-                    </div>
+                    <h2>{currentCourse.title}</h2>
 
-                    <div className="course-tabs">
-                        <button
-                            onClick={() => setActiveTab("content")}
-                            className={activeTab === "content" ? "active" : ""}
-                        >
-                            課堂內容
-                        </button>
+                    <button
+                        type="button"
+                        className="course-close"
+                        onClick={onClose}
+                        aria-label="關閉"
+                    >
+                        ×
+                    </button>
 
-                        <button
-                            onClick={() => setActiveTab("homework")}
-                            className={activeTab === "homework" ? "active" : ""}
-                        >
-                            課後作業
-                        </button>
-                    </div>
-
-                    <div className="course-tab-content">
-                        {activeTab === "content" ? (
-                            <div>
-                                <h3>本堂課教學內容</h3>
-                                <p>Python Class 與 Object</p>
-                                <p>Inheritance 繼承</p>
-                                <p>super() 的使用方式</p>
-                            </div>
-                        ) : (
-                            <div>
-                                <h3>本堂課作業</h3>
-                                <p>完成 Animal 與 Dog 的繼承練習。</p>
-                            </div>
-                        )}
-                    </div>
                 </div>
 
-                <div className="course-right">
-                    <h2>Python 物件導向</h2>
+                <div className="course-detail-body">
 
-                    <p><strong>名稱：</strong>Python 物件導向</p>
-                    <p><strong>日期：</strong>2026/12/19</p>
-                    <p><strong>時間：</strong>14:00 - 16:00</p>
-                    <p><strong>教師：</strong>Kevin</p>
-                    <p><strong>課程類型：</strong>一對一家教</p>
-                    <p><strong>人數：</strong>1 人</p>
-                    <p><strong>費用：</strong>NT$1,600</p>
+                    {/* 左側 */}
+                    <div className="course-left">
 
-                    <hr />
+                        {/* 課堂圖片 */}
+                        <div className="course-image">
 
-                    <h3>備註</h3>
-                    <p>請攜帶筆記型電腦。</p>
+                            {currentCourse.image ? (
+                                <img
+                                    src={currentCourse.image}
+                                    alt={currentCourse.title}
+                                />
+                            ) : (
+                                "Course Image"
+                            )}
+
+                        </div>
+
+                        {/* 課堂簡介與課後作業 */}
+                        <div className="course-content-panel">
+
+                            <div className="course-tabs">
+
+                                {/* 滑動背景 */}
+                                <div
+                                    className={`course-tab-slider ${
+                                        activeTab === "homework"
+                                            ? "slide-right"
+                                            : ""
+                                    }`}
+                                />
+
+                                <button
+                                    type="button"
+                                    aria-pressed={activeTab === "content"}
+                                    className={
+                                        activeTab === "content"
+                                            ? "active"
+                                            : ""
+                                    }
+                                    onClick={() => setActiveTab("content")}
+                                >
+                                    課堂簡介
+                                </button>
+
+                                <button
+                                    type="button"
+                                    aria-pressed={activeTab === "homework"}
+                                    className={
+                                        activeTab === "homework"
+                                            ? "active"
+                                            : ""
+                                    }
+                                    onClick={() => setActiveTab("homework")}
+                                >
+                                    課後作業
+                                </button>
+
+                            </div>
+
+                            {/* 根據頁籤顯示對應資料 */}
+                            <div className="course-tab-content">
+
+                                {activeTab === "content" ? (
+
+                                    <div>
+                                        {currentCourse.description}
+                                    </div>
+
+                                ) : (
+
+                                    <div
+                                        className={
+                                            !currentCourse.homework.trim()
+                                                ? "course-empty-homework"
+                                                : ""
+                                        }
+                                    >
+                                        {currentCourse.homework.trim() ||
+                                            "無課後作業"}
+                                    </div>
+
+                                )}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    {/* 右側課堂資訊 */}
+                    <div className="course-right">
+
+                        <h3 className="course-info-heading">
+                            課堂資訊
+                        </h3>
+
+                        <ul className="course-info-list">
+
+                            {courseInfo.map((item) => (
+                                <li
+                                    key={item.label}
+                                    className="course-info-item"
+                                >
+
+                                    <span className="course-info-icon">
+                                        {item.icon}
+                                    </span>
+
+                                    <div className="course-info-text">
+
+                                        <span className="course-info-label">
+                                            {item.label}
+                                        </span>
+
+                                        <span className="course-info-value">
+                                            {item.value}
+                                        </span>
+
+                                    </div>
+
+                                </li>
+                            ))}
+
+                        </ul>
+
+                    </div>
+
                 </div>
 
             </div>
+
         </div>
     );
 }

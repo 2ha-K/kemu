@@ -1,15 +1,19 @@
+/* 視窗背景 */
+
 .add-course-overlay {
     position: fixed;
     inset: 0;
-    background-color: rgba(0, 0, 0, 0.4);
+    z-index: 1000;
 
     display: flex;
     justify-content: center;
     align-items: center;
 
     padding: 20px;
-    z-index: 1000;
+    background-color: rgba(0, 0, 0, 0.35);
 }
+
+/* 主視窗 */
 
 .add-course {
     width: 800px;
@@ -18,65 +22,191 @@
     overflow-y: auto;
     box-sizing: border-box;
 
-    background-color: white;
-    color: #1f2937;
-    padding: 30px;
-    border-radius: 12px;
-    box-shadow: 0 8px 30px #00000020;
+    background-color: #ffffff;
+    color: #292929;
+
+    padding: 32px;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+}
+
+/* 共用輸入欄位 */
+
+.add-course input,
+.add-course textarea {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+
+    padding: 10px 12px;
+    border: 1px solid #d5d5d5;
+    border-radius: 4px;
+
+    background-color: #ffffff;
+    color: #292929;
+
+    font-size: 14px;
+    font-family: inherit;
+}
+
+.add-course input {
+    height: 42px;
+}
+
+.add-course input::placeholder,
+.add-course textarea::placeholder {
+    color: #999999;
+}
+
+.add-course input:focus,
+.add-course textarea:focus {
+    outline: none;
+    border-color: #718096;
+}
+
+.add-course label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #444444;
 }
 
 /* Header */
 
 .add-course-header {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    margin-bottom: 24px;
+    gap: 24px;
+
+    margin-bottom: 26px;
 }
 
-.add-course-header h2 {
-    margin: 0;
+/* 課堂名稱 */
+
+.add-course-title-wrapper {
+    display: flex;
+    align-items: flex-start;
+
+    flex: 1;
+    min-width: 0;
+
+    border-bottom: 1px solid #d5d5d5;
 }
+
+.add-course .add-course-title {
+    flex: 1;
+    height: auto;
+
+    padding: 4px 0 10px;
+
+    border: none;
+    border-radius: 0;
+
+    font-size: 26px;
+    font-weight: 600;
+    background-color: transparent;
+}
+
+.add-course-title-wrapper:focus-within {
+    border-bottom-color: #374151;
+}
+
+.add-course-title-wrapper .required-mark {
+    margin-top: 4px;
+}
+
+/* 關閉按鈕 */
 
 .add-course-close {
-    background: none;
+    flex-shrink: 0;
+
+    width: 30px;
+    height: 30px;
+    padding: 0;
+
+    background: transparent;
     border: none;
+
     font-size: 28px;
-    color: #6b7280;
+    line-height: 1;
+    color: #777777;
+
     cursor: pointer;
+}
+
+.add-course-close:hover {
+    color: #222222;
 }
 
 /* 左右欄位 */
 
 .add-course-top {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 25px;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    align-items: stretch;
+    gap: 28px;
 }
 
 .add-course-left,
 .add-course-right {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 16px;
+
     min-width: 0;
 }
 
-/* 課程圖片 */
+/* 單一表單欄位 */
+
+.add-course-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    min-width: 0;
+}
+
+/* 費用與開放人數 */
+
+.add-course-row {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    gap: 14px;
+}
+
+/* 課堂圖片 */
 
 .add-course-image {
+    box-sizing: border-box;
     width: 100%;
-    aspect-ratio: 1;
+    aspect-ratio: 5 / 4;
 
     display: flex;
     justify-content: center;
     align-items: center;
 
-    background-color: #f3f4f6;
-    border: 2px dashed #d1d5db;
-    border-radius: 8px;
-    color: #9ca3af;
+    background-color: #f7f7f7;
+    border: 1px dashed #bdbdbd;
+    border-radius: 4px;
+
     overflow: hidden;
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s,
+        border-color 0.15s;
+}
+
+.add-course-image:hover {
+    background-color: #f0f0f0;
+    border-color: #777777;
 }
 
 .add-course-image img {
@@ -85,33 +215,22 @@
     object-fit: cover;
 }
 
-/* 輸入欄位 */
+.add-course-image-placeholder {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
 
-.add-course label {
-    font-size: 14px;
-    font-weight: bold;
-    color: #374151;
+    color: #888888;
+    font-size: 13px;
 }
 
-.add-course input,
-.add-course textarea {
-    box-sizing: border-box;
-    width: 100%;
-    min-width: 0;
-    padding: 10px;
-    border: 1px solid #d1d5db;
-    border-radius: 6px;
-    font-size: 15px;
-    font-family: inherit;
-    background-color: white;
-    color: #1f2937;
+.add-course-image input {
+    display: none;
 }
 
-.add-course input:focus,
-.add-course textarea:focus {
-    outline: none;
-    border-color: #2563eb;
-}
+/* 時間選取器 */
 
 .add-course-time {
     display: flex;
@@ -119,77 +238,253 @@
     gap: 8px;
 }
 
-.add-course-time input {
+.add-course-time .ant-picker {
     flex: 1;
+    min-width: 0;
+    width: 100%;
+    height: 42px;
+
+    border: 1px solid #d5d5d5;
+    border-radius: 4px;
 }
 
-/* 課堂簡介 */
+.add-course-time .ant-picker-input > input {
+    height: auto;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+
+    background: transparent;
+    box-shadow: none;
+    font-size: 14px;
+}
+
+.add-course-time > span {
+    flex-shrink: 0;
+    color: #777777;
+}
+
+/* 必填欄位 */
+
+.add-course .required-mark {
+    display: inline-block;
+    margin-left: 4px;
+
+    color: #dc2626;
+    font-size: 14px;
+    font-weight: 500;
+    vertical-align: super;
+}
+
+/* 非必填欄位 */
+
+.add-course .optional-mark {
+    margin-left: 6px;
+
+    color: #9ca3af;
+    font-size: 10px;
+    font-weight: 400;
+}
+
+/* 課堂簡介與課後作業共用容器 */
 
 .add-course-description {
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    margin-top: 25px;
+
+    flex: 1;
+    min-height: 0;
+    gap: 0;
+
+    border: 1px solid #d5d5d5;
+    border-radius: 6px;
+
+    background-color: #ffffff;
+    overflow: hidden;
 }
 
-.add-course-description textarea {
-    resize: vertical;
-    min-height: 150px;
+.add-course-description:focus-within {
+    border-color: #718096;
 }
 
-/* 底部按鈕 */
+/* 切換器 */
+
+.add-course-tabs {
+    position: relative;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    flex-shrink: 0;
+
+    padding: 4px;
+    min-height: 42px;
+    box-sizing: border-box;
+
+    background-color: #efefef;
+    border-bottom: 1px solid #e5e5e5;
+
+    isolation: isolate;
+}
+
+/* 白色滑動背景 */
+
+.add-course-tab-slider {
+    position: absolute;
+    z-index: 0;
+
+    top: 4px;
+    bottom: 4px;
+    left: 4px;
+
+    width: calc((100% - 8px) / 2);
+
+    background-color: #ffffff;
+    border-radius: 4px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+
+    transition: transform 0.2s ease;
+    pointer-events: none;
+}
+
+.add-course-tab-slider.slide-right {
+    transform: translateX(100%);
+}
+
+/* 切換按鈕 */
+
+.add-course-tabs button {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+
+    padding: 8px 4px;
+
+    background: transparent;
+    border: none;
+    border-radius: 4px;
+
+    color: #888888;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 400;
+
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.add-course-tabs button.active {
+    color: #292929;
+    font-weight: 500;
+}
+
+.add-course-tabs button:hover {
+    color: #292929;
+}
+
+.add-course-tabs button:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.add-course-tabs button:focus-visible {
+    outline: 2px solid #94a3b8;
+    outline-offset: -2px;
+}
+
+/* 文字輸入區 */
+
+.add-course .add-course-description textarea {
+    flex: 1;
+
+    width: 100%;
+    min-height: 140px;
+
+    padding: 14px 16px;
+
+    border: none;
+    border-radius: 0;
+
+    background-color: #ffffff;
+
+    resize: none;
+    overflow-y: auto;
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.add-course-description textarea:focus {
+    outline: none;
+    box-shadow: none;
+}
+
+/* 新增課堂按鈕 */
 
 .add-course-actions {
     display: flex;
-    justify-content: flex-end;
-    gap: 12px;
-    margin-top: 25px;
-}
+    justify-content: center;
 
-.add-course-actions button {
-    padding: 12px 24px;
-    border-radius: 6px;
-    font-size: 15px;
-    cursor: pointer;
-}
-
-.add-course-cancel {
-    background-color: white;
-    border: 1px solid #d1d5db;
-    color: #374151;
+    margin-top: 12px;
 }
 
 .add-course-submit {
-    background-color: #2563eb;
+    min-width: 180px;
+    padding: 12px 28px;
+
+    background-color: #293b50;
+    color: #ffffff;
+
     border: none;
-    color: white;
+    border-radius: 4px;
+
+    font-size: 15px;
+    font-family: inherit;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: background-color 0.15s;
 }
 
 .add-course-submit:hover {
-    background-color: #1d4ed8;
+    background-color: #1d2c3d;
 }
 
-.add-course-image {
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.add-course-image:hover {
-    border-color: #2563eb;
-    background-color: #eff6ff;
-}
-
-.add-course-image input {
-    display: none;
-}
+/* 手機版 */
 
 @media (max-width: 600px) {
-    .add-course-top {
-        grid-template-columns: 1fr;
-    }
 
     .add-course {
         padding: 20px;
     }
+
+    .add-course-top {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .add-course-image {
+        aspect-ratio: 16 / 10;
+    }
+
+    .add-course .add-course-description textarea {
+        min-height: 180px;
+    }
+
+    .add-course .add-course-title {
+        font-size: 22px;
+    }
+
+    .add-course-submit {
+        width: 100%;
+    }
 }
 
+@media (prefers-reduced-motion: reduce) {
+    .add-course-tab-slider {
+        transition: none;
+    }
+}
