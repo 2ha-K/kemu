@@ -1,5 +1,8 @@
+
 import { useState } from "react";
 import type { Course } from "../types/Course";
+import CourseWheel from "./CourseWheel";
+
 import "../styles/Calendar.css";
 
 interface CalendarProps {
@@ -11,10 +14,10 @@ function Calendar({
     courses = [],
     onCourseClick
 }: CalendarProps) {
+
     const today = new Date();
 
     const [currentDate, setCurrentDate] = useState(new Date());
-    const [selectedDate, setSelectedDate] = useState<string | null>(null);
 
     const year = currentDate.getFullYear();
     const month = currentDate.getMonth();
@@ -26,7 +29,6 @@ function Calendar({
 
     function changeMonth(amount: number) {
         setCurrentDate(new Date(year, month + amount, 1));
-        setSelectedDate(null);
     }
 
     function formatDate(date: Date) {
@@ -37,13 +39,11 @@ function Calendar({
         return `${y}-${m}-${d}`;
     }
 
-    const selectedCourses = courses
-        .filter((course) => course.date === selectedDate)
-        .sort((a, b) => a.startTime.localeCompare(b.startTime));
-
     return (
         <div className="calendar">
+
             <div className="calendar-header">
+
                 <button
                     type="button"
                     onClick={() => changeMonth(-1)}
@@ -59,9 +59,11 @@ function Calendar({
                 >
                     &gt;
                 </button>
+
             </div>
 
             <div className="calendar-grid">
+
                 {weekdays.map((day) => (
                     <div
                         className="calendar-weekday"
@@ -76,6 +78,7 @@ function Calendar({
                 ))}
 
                 {Array.from({ length: totalDays }, (_, i) => {
+
                     const day = i + 1;
                     const date = new Date(year, month, day);
                     const dateString = formatDate(date);
@@ -89,27 +92,19 @@ function Calendar({
                             a.startTime.localeCompare(b.startTime)
                         );
 
-                    return (
-                        <button
-                            type="button"
-                            key={day}
-                            className={`calendar-day ${
-                                isToday ? "today" : ""
-                            }`}
-                            onClick={() => {
-                                setSelectedDate(dateString);
+                    const className = `calendar-day ${
+                        isToday ? "today" : ""
+                    }`;
 
-                                if (dailyCourses.length === 1) {
-                                    onCourseClick?.(dailyCourses[0]);
-                                }
-                            }}
-                        >
+                    const content = (
+                        <>
                             <span className="calendar-day-number">
                                 {day}
                             </span>
 
                             {dailyCourses.length > 0 && (
-                                <div className="calendar-course-dots">
+                                <span className="calendar-course-dots">
+
                                     {dailyCourses.map((course, index) => (
                                         <span
                                             key={course.id}
@@ -118,28 +113,45 @@ function Calendar({
                                             }`}
                                         />
                                     ))}
-                                </div>
+
+                                </span>
                             )}
+                        </>
+                    );
+
+                    // 多堂課程：使用環形選單
+                    if (dailyCourses.length > 0) {
+                        return (
+                            <CourseWheel
+                                key={dateString}
+                                courses={dailyCourses}
+                                className={className}
+                                onCourseClick={onCourseClick}
+                            >
+                                {content}
+                            </CourseWheel>
+                        );
+                    }
+
+                    // 沒有課程或只有一堂課
+                    return (
+                        <button
+                            type="button"
+                            key={dateString}
+                            className={className}
+                            onClick={() => {
+                                if (dailyCourses.length === 1) {
+                                    onCourseClick?.(dailyCourses[0]);
+                                }
+                            }}
+                        >
+                            {content}
                         </button>
                     );
                 })}
+
             </div>
 
-            {selectedCourses.length > 1 && (
-                <div className="calendar-selected">
-                    {selectedCourses.map((course) => (
-                        <button
-                            type="button"
-                            key={course.id}
-                            className="calendar-course-option"
-                            onClick={() => onCourseClick?.(course)}
-                        >
-                            <span>{course.startTime}</span>
-                            <span>{course.title}</span>
-                        </button>
-                    ))}
-                </div>
-            )}
         </div>
     );
 }

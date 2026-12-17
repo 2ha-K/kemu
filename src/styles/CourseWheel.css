@@ -1,0 +1,263 @@
+
+/* ==============================
+   環形選單觸發按鈕
+============================== */
+
+.course-wheel-trigger {
+    touch-action: none;
+
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+/* ==============================
+   選單背景
+============================== */
+
+.course-wheel-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 900;
+
+    background-color: transparent;
+
+    touch-action: none;
+
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+/* ==============================
+   環形選單主容器
+============================== */
+
+.course-wheel-popup {
+    position: fixed;
+
+    transform: translate(-50%, -50%);
+
+    animation: course-wheel-open 0.15s ease-out;
+
+    filter: drop-shadow(
+        0 6px 14px rgba(0, 0, 0, 0.16)
+    );
+}
+
+/* ==============================
+   SVG
+============================== */
+
+.course-wheel-svg {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    overflow: visible;
+}
+
+/* ==============================
+   課程扇形
+============================== */
+
+.course-wheel-sector {
+    cursor: pointer;
+
+    outline: none;
+}
+
+.course-wheel-shape {
+    fill-opacity: 0.62;
+
+    stroke: rgba(255, 255, 255, 0.9);
+    stroke-width: 2;
+
+    transition:
+        fill-opacity 0.12s ease,
+        stroke-width 0.12s ease;
+}
+
+/* 指向的課程 */
+
+.course-wheel-sector.active .course-wheel-shape {
+    fill-opacity: 0.94;
+
+    stroke-width: 3;
+}
+
+.course-wheel-sector:focus-visible .course-wheel-shape {
+    stroke: #ffffff;
+    stroke-width: 4;
+}
+
+/* ==============================
+   課程文字區域
+============================== */
+
+.course-wheel-text {
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    width: 100%;
+    height: 100%;
+
+    color: #172033;
+
+    text-align: center;
+
+    overflow: hidden;
+
+    font-family: inherit;
+
+    pointer-events: none;
+}
+
+/* ==============================
+   課程名稱
+============================== */
+
+.course-wheel-title {
+    display: -webkit-box;
+
+    width: 100%;
+    min-height: 0;
+
+    font-size: 1em;
+    font-weight: 600;
+    line-height: 1.3;
+
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+
+    text-overflow: ellipsis;
+}
+
+/* ==============================
+   日期及開始時間
+============================== */
+
+.course-wheel-time {
+    display: flex;
+    flex-wrap: wrap;
+
+    justify-content: center;
+    align-items: center;
+
+    column-gap: 4px;
+    row-gap: 1px;
+
+    flex-shrink: 0;
+
+    width: 100%;
+
+    font-size: 0.78em;
+    font-weight: 400;
+    line-height: 1.2;
+
+    color: rgba(23, 32, 51, 0.85);
+}
+
+.course-wheel-time span {
+    white-space: nowrap;
+}
+
+/* ==============================
+   中央取消按鈕
+============================== */
+
+.course-wheel-center {
+    cursor: pointer;
+
+    outline: none;
+}
+
+.course-wheel-center circle {
+    fill: rgba(255, 255, 255, 0.92);
+
+    stroke: rgba(255, 255, 255, 0.95);
+    stroke-width: 2;
+
+    transition: fill 0.12s ease;
+}
+
+.course-wheel-center:hover circle {
+    fill: #ffffff;
+}
+
+.course-wheel-center:focus-visible circle {
+    stroke: #64748b;
+}
+
+/* 中央叉叉 */
+
+.course-wheel-close-icon {
+    font-size: 28px;
+    font-weight: 400;
+
+    fill: #475569;
+
+    text-anchor: middle;
+    dominant-baseline: central;
+
+    pointer-events: none;
+}
+
+/* 取消文字 */
+
+.course-wheel-close-label {
+    font-size: 11px;
+
+    fill: #64748b;
+
+    text-anchor: middle;
+
+    pointer-events: none;
+}
+
+/* ==============================
+   展開動畫
+============================== */
+
+@keyframes course-wheel-open {
+
+    from {
+        opacity: 0;
+
+        transform:
+            translate(-50%, -50%)
+            scale(0.15);
+    }
+
+    to {
+        opacity: 1;
+
+        transform:
+            translate(-50%, -50%)
+            scale(1);
+    }
+}
+
+/* 減少動畫偏好 */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .course-wheel-popup {
+        animation: none;
+    }
+
+    .course-wheel-shape {
+        transition: none;
+    }
+}
