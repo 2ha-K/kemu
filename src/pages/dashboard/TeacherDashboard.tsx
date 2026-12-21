@@ -6,6 +6,13 @@ import Calendar from "../../components/Calendar";
 import AddCourse from "../../components/AddCourse";
 import CourseDetail from "../../components/CourseDetail";
 
+import EnrollmentList from "../../components/EnrollmentList";
+
+import type {
+    Enrollment,
+    EnrollmentStatus
+} from "../../types/Enrollment";
+
 function TeacherDashboard() {
 
     const [showAddCourse, setShowAddCourse] = useState(false);
@@ -224,6 +231,68 @@ function TeacherDashboard() {
         }
     ]);
 
+    const [enrollments, setEnrollments] = useState<Enrollment[]>([
+        {
+            id: "1",
+            courseId: "12",
+            studentName: "陳小明",
+            email: "ming@example.com",
+            phone: null,
+            line: null,
+            status: "pending",
+            updatedAt: "2026-12-21T18:30:00+08:00"
+        },
+        {
+            id: "2",
+            courseId: "12",
+            studentName: "林小美",
+            email: "mei@example.com",
+            phone: "0912345678",
+            line: "mei_demo",
+            status: "refund_pending",
+            updatedAt: "2026-12-21T17:30:00+08:00"
+        },
+        {
+            id: "3",
+            courseId: "13",
+            studentName: "王小華",
+            email: null,
+            phone: null,
+            line: "hua_demo",
+            status: "pending",
+            updatedAt: "2026-12-21T16:30:00+08:00"
+        },
+        {
+            id: "4",
+            courseId: "11",
+            studentName: "張小宇",
+            email: "yu@example.com",
+            phone: null,
+            line: null,
+            status: "approved",
+            updatedAt: "2026-12-21T15:30:00+08:00"
+        },
+        {
+            id: "5",
+            courseId: "14",
+            studentName: "李小安",
+            email: null,
+            phone: null,
+            line: null,
+            status: "rejected",
+            updatedAt: "2026-12-21T14:30:00+08:00"
+        },
+        {
+            id: "6",
+            courseId: "15",
+            studentName: "黃小文",
+            email: "wen@example.com",
+            phone: null,
+            line: null,
+            status: "refunded",
+            updatedAt: "2026-12-21T13:30:00+08:00"
+        }
+    ]);
 
     const [currentCourse, setCurrentCourse] =
         useState<Course | null>(null);
@@ -233,6 +302,23 @@ function TeacherDashboard() {
         setCourses((prev) => [...prev, newCourse]);
 
         console.log("新增課程：", newCourse);
+    };
+
+    const handleEnrollmentStatusChange = (
+        id: string,
+        status: EnrollmentStatus
+    ) => {
+        setEnrollments((prev) =>
+            prev.map((enrollment) =>
+                enrollment.id === id
+                    ? {
+                        ...enrollment,
+                        status,
+                        updatedAt: new Date().toISOString()
+                    }
+                    : enrollment
+            )
+        );
     };
 
     return (
@@ -257,6 +343,13 @@ function TeacherDashboard() {
 
             <section>
                 <h2>學生清單 / 營收版面</h2>
+                <section>
+                    <EnrollmentList
+                        courses={courses}
+                        enrollments={enrollments}
+                        onStatusChange={handleEnrollmentStatusChange}
+                    />
+                </section>
             </section>
 
             {showAddCourse && (

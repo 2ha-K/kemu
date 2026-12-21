@@ -1,0 +1,437 @@
+/* ==================== 整體容器 ==================== */
+
+.enrollment-list {
+    width: 100%;
+    min-width: 0;
+    font-size: 14px;
+}
+
+.enrollment-list,
+.enrollment-list * {
+    box-sizing: border-box;
+}
+
+
+/* ==================== 篩選器 ==================== */
+
+.enrollment-filters {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.enrollment-filters select {
+    flex: 1;
+    min-width: 0;
+    height: 42px;
+    padding: 0 12px;
+
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+
+    font: inherit;
+    color: #333333;
+    cursor: pointer;
+}
+
+
+/* ==================== 基礎欄位 ==================== */
+
+.enrollment-header,
+.enrollment-summary {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.6fr)
+        minmax(0, 1.2fr)
+        minmax(0, 0.8fr)
+        20px;
+
+    gap: 12px;
+    align-items: center;
+}
+
+.enrollment-header {
+    padding: 10px 16px;
+    color: #777777;
+    font-size: 13px;
+}
+
+
+/* ==================== 列表 ==================== */
+
+.enrollment-items {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.enrollment-item {
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.enrollment-summary {
+    width: 100%;
+    min-height: 66px;
+    padding: 14px 16px;
+
+    border: none;
+    background: #f3f3f3;
+
+    font: inherit;
+    color: #555555;
+    text-align: left;
+
+    cursor: pointer;
+    transition: filter 0.15s;
+}
+
+.enrollment-summary:hover {
+    filter: brightness(0.97);
+}
+
+.enrollment-name {
+    font-weight: 600;
+}
+
+.enrollment-course {
+    overflow-wrap: anywhere;
+}
+
+.enrollment-time {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.enrollment-time small {
+    font-size: 12px;
+    color: #777777;
+}
+
+.enrollment-status {
+    font-weight: 500;
+}
+
+
+/* ==================== 狀態顏色 ==================== */
+
+/* 待批准 */
+.enrollment-summary.pending {
+    background: #eaf2ff;
+    color: #253a55;
+}
+
+.enrollment-summary.pending .enrollment-status {
+    color: #3568b5;
+}
+
+/* 待退款 */
+.enrollment-summary.refund_pending {
+    background: #fff1df;
+    color: #664c30;
+}
+
+.enrollment-summary.refund_pending .enrollment-status {
+    color: #b47728;
+}
+
+/* 已處理 */
+.enrollment-summary.approved,
+.enrollment-summary.rejected,
+.enrollment-summary.refunded {
+    background: #f3f3f3;
+    color: #777777;
+}
+
+
+/* ==================== 展開箭頭 ==================== */
+
+.enrollment-arrow {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #888888;
+}
+
+.enrollment-arrow svg {
+    width: 18px;
+    height: 18px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    transition: transform 0.2s;
+}
+
+.enrollment-arrow svg.rotated {
+    transform: rotate(180deg);
+}
+
+
+/* ==================== 詳細資訊 ==================== */
+
+.enrollment-detail {
+    padding: 18px 16px;
+    background: #fafafa;
+    color: #333333;
+}
+
+.enrollment-detail-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.enrollment-contact {
+    flex: 1;
+    min-width: 0;
+
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 16px;
+}
+
+.enrollment-contact > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.enrollment-contact label {
+    font-size: 12px;
+    color: #888888;
+}
+
+.enrollment-contact span {
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==================== 圓形操作按鈕 ==================== */
+
+.enrollment-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.enrollment-actions:empty {
+    display: none;
+}
+
+.enrollment-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+
+    cursor: pointer;
+
+    transition:
+        background-color 0.15s,
+        transform 0.15s;
+}
+
+.enrollment-action svg {
+    width: 23px;
+    height: 23px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.enrollment-action:hover {
+    transform: scale(1.06);
+}
+
+.enrollment-action:active {
+    transform: scale(0.94);
+}
+
+
+/* 綠色勾勾 */
+
+.enrollment-action.approve {
+    background: #e2f3e7;
+    color: #27864a;
+}
+
+.enrollment-action.approve:hover {
+    background: #ccebd6;
+}
+
+
+/* 紅色叉叉 */
+
+.enrollment-action.reject {
+    background: #fce8e8;
+    color: #c94040;
+}
+
+.enrollment-action.reject:hover {
+    background: #f7d4d4;
+}
+
+
+/* ==================== 二次確認 ==================== */
+
+.enrollment-confirmation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    margin-top: 16px;
+    padding-top: 16px;
+
+    border-top: 1px solid #e5e5e5;
+    font-size: 13px;
+}
+
+.enrollment-confirmation > div {
+    display: flex;
+    gap: 8px;
+    margin-left: auto;
+}
+
+.enrollment-confirmation button {
+    min-height: 38px;
+    padding: 8px 16px;
+
+    border: none;
+    border-radius: 6px;
+
+    font: inherit;
+    cursor: pointer;
+}
+
+.confirmation-cancel {
+    background: #eeeeee;
+    color: #555555;
+}
+
+.confirmation-submit {
+    background: #27864a;
+    color: #ffffff;
+}
+
+.confirmation-submit.danger {
+    background: #c94040;
+}
+
+
+/* ==================== 鍵盤操作 ==================== */
+
+.enrollment-list button:focus-visible,
+.enrollment-list select:focus-visible {
+    outline: 2px solid #3568b5;
+    outline-offset: -2px;
+}
+
+
+/* ==================== 空列表 ==================== */
+
+.enrollment-empty {
+    padding: 32px 12px;
+    text-align: center;
+    color: #999999;
+}
+
+
+/* ==================== 手機版 ==================== */
+
+@media (max-width: 768px) {
+
+    .enrollment-filters {
+        gap: 8px;
+        margin-bottom: 12px;
+    }
+
+    .enrollment-header {
+        display: none;
+    }
+
+    .enrollment-summary {
+        grid-template-columns: minmax(0, 1fr) auto 20px;
+
+        grid-template-areas:
+            "name status arrow"
+            "course course arrow"
+            "time time arrow";
+
+        gap: 8px;
+        padding: 14px;
+    }
+
+    .enrollment-name {
+        grid-area: name;
+    }
+
+    .enrollment-course {
+        grid-area: course;
+        font-size: 13px;
+    }
+
+    .enrollment-time {
+        grid-area: time;
+
+        flex-direction: row;
+        align-items: center;
+        flex-wrap: wrap;
+
+        font-size: 12px;
+        gap: 8px;
+    }
+
+    .enrollment-status {
+        grid-area: status;
+        font-size: 12px;
+    }
+
+    .enrollment-arrow {
+        grid-area: arrow;
+    }
+
+    .enrollment-detail {
+        padding: 14px;
+    }
+
+    .enrollment-detail-row {
+        gap: 10px;
+    }
+
+    .enrollment-contact {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .enrollment-contact > div {
+        gap: 3px;
+    }
+
+    .enrollment-actions {
+        gap: 8px;
+    }
+}
