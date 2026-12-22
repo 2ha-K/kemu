@@ -1,7 +1,11 @@
 from fastapi import FastAPI
+from routes import account
 
 app = FastAPI()
 
+app.include_router(account.router)
+
+
 @app.get("/")
-def hello():
-    return {"message": "Hello World"}
+def home():
+    return {"message": "Kemu API is running"}
