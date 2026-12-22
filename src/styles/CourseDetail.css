@@ -1,3 +1,4 @@
+
 /* 視窗背景 */
 
 .course-detail-overlay {
@@ -350,7 +351,80 @@
     overflow-wrap: anywhere;
 }
 
-/* 手機版 */
+/* ==================== 報名課程按鈕 ==================== */
+
+.course-enroll-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    flex-shrink: 0;
+
+    width: 100%;
+    min-height: 46px;
+
+    margin-top: auto;
+    padding: 12px 20px;
+
+    box-sizing: border-box;
+
+    background-color: #27864d;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 6px;
+
+    font-size: 15px;
+    font-family: inherit;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: background-color 0.2s ease;
+}
+
+/* 尚未報名 Hover */
+
+.course-enroll-button:not(:disabled):hover {
+    background-color: #206e40;
+}
+
+/* 鍵盤選取 */
+
+.course-enroll-button:focus-visible {
+    outline: 2px solid #27864d;
+    outline-offset: 3px;
+}
+
+/* 無法操作 */
+
+.course-enroll-button:disabled {
+    background-color: #e5e7eb;
+    color: #888888;
+
+    cursor: not-allowed;
+}
+
+/* 等待審核 */
+
+.course-enroll-button.pending {
+    background-color: #e5e7eb;
+    color: #888888;
+
+    cursor: not-allowed;
+}
+
+/* 已報名 */
+
+.course-enroll-button.approved {
+    background-color: #27864d;
+    color: #ffffff;
+
+    cursor: default;
+}
+
+/* ==================== 手機版 ==================== */
 
 @media (max-width: 600px) {
 
@@ -374,10 +448,18 @@
     .course-info-item {
         padding: 14px 0;
     }
+
+    .course-enroll-button {
+        margin-top: 20px;
+    }
 }
 
+/* 減少動畫 */
+
 @media (prefers-reduced-motion: reduce) {
-    .course-tab-slider {
+
+    .course-tab-slider,
+    .course-enroll-button {
         transition: none;
     }
 }

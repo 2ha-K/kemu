@@ -5,22 +5,38 @@ import {
     ClockCircleOutlined,
     UserOutlined,
     TeamOutlined,
-    WalletOutlined
+    WalletOutlined,
+    CheckOutlined
 } from "@ant-design/icons";
 
 import type { Course } from "../types/Course";
+import type { EnrollmentStatus } from "../types/Enrollment";
 import "../styles/CourseDetail.css";
 
 interface CourseDetailProps {
     currentCourse: Course;
     onClose: () => void;
+
+    role?: "teacher" | "student";
+    enrollmentStatus?: EnrollmentStatus | null;
+    onEnroll?: (courseId: string) => void;
 }
 
-function CourseDetail({ currentCourse, onClose }: CourseDetailProps) {
+function CourseDetail({
+    currentCourse,
+    onClose,
+    role = "teacher",
+    enrollmentStatus = null,
+    onEnroll
+}: CourseDetailProps) {
 
     const [activeTab, setActiveTab] = useState<
         "content" | "homework"
     >("content");
+
+    // 學生報名狀態
+    const isPending = enrollmentStatus === "pending";
+    const isApproved = enrollmentStatus === "approved";
 
     // 根據傳入的課程資料建立顯示清單
     const courseInfo = [
@@ -198,6 +214,50 @@ function CourseDetail({ currentCourse, onClose }: CourseDetailProps) {
                             ))}
 
                         </ul>
+
+                        {/* 學生報名按鈕 */}
+                        {role === "student" && (
+
+                            <button
+                                type="button"
+                                className={`course-enroll-button ${
+                                    isPending ? "pending" : ""
+                                } ${
+                                    isApproved ? "approved" : ""
+                                }`}
+                                disabled={
+                                    enrollmentStatus !== null ||
+                                    !onEnroll
+                                }
+                                onClick={() =>
+                                    onEnroll?.(currentCourse.id)
+                                }
+                            >
+
+                                {isApproved ? (
+
+                                    <>
+                                        <CheckOutlined />
+                                        已報名
+                                    </>
+
+                                ) : isPending ? (
+
+                                    "等待審核"
+
+                                ) : enrollmentStatus === null ? (
+
+                                    "報名課程"
+
+                                ) : (
+
+                                    "暫無法報名"
+
+                                )}
+
+                            </button>
+
+                        )}
 
                     </div>
 
